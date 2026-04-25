@@ -1,0 +1,634 @@
+{
+    "name": "FlexIDE",
+    "author": "FlexIDE Theme",
+    "variables": {
+        "bg0":          "#0D0F17",
+        "bg1":          "#13161F",
+        "bg2":          "#1A1E2E",
+        "bg3":          "#232840",
+        "bg4":          "#2C3354",
+        "selection":    "#2E3B6E",
+        "line_hl":      "#161929",
+        "guide":        "#232840",
+
+        "fg0":          "#E8EAF6",
+        "fg1":          "#B0B8D8",
+        "fg2":          "#707898",
+        "fg3":          "#454C6E",
+
+        "cyan":         "#00E5FF",
+        "cyan_soft":    "#29B6F6",
+        "blue":         "#448AFF",
+        "blue_bright":  "#82B1FF",
+        "purple":       "#B388FF",
+        "purple_mid":   "#CE93D8",
+        "magenta":      "#FF4081",
+        "pink":         "#FF80AB",
+        "red":          "#FF5252",
+        "orange":       "#FF9100",
+        "amber":        "#FFD740",
+        "yellow":       "#FFFF00",
+        "green":        "#69FF47",
+        "green_soft":   "#B9F6CA",
+        "teal":         "#1DE9B6",
+        "white":        "#FFFFFF",
+        "comment":      "#546080"
+    },
+    "globals": {
+        "background":                   "var(bg0)",
+        "foreground":                   "var(fg0)",
+        "invisibles":                   "var(fg3)",
+        "caret":                        "var(cyan)",
+        "block_caret":                  "var(cyan)",
+        "block_caret_border":           "var(cyan)",
+        "block_caret_underline":        "var(cyan)",
+        "block_caret_corner_style":     "square",
+        "line_highlight":               "var(line_hl)",
+        "selection":                    "var(selection)",
+        "selection_border":             "var(blue)",
+        "selection_border_width":       "1",
+        "selection_corner_style":       "square",
+        "inactive_selection":           "#1C2240",
+        "inactive_selection_foreground":"var(fg2)",
+        "highlight":                    "var(amber)",
+        "find_highlight":               "var(amber)",
+        "find_highlight_foreground":    "var(bg0)",
+        "scroll_highlight":             "var(amber)",
+        "scroll_selected_highlight":    "var(cyan)",
+        "rulers":                       "var(bg3)",
+        "brackets_options":             "underline",
+        "brackets_foreground":          "var(cyan)",
+        "bracket_contents_options":     "stippled_underline",
+        "bracket_contents_foreground":  "var(purple)",
+        "tags_options":                 "stippled_underline",
+        "tags_foreground":              "var(pink)",
+        "fold_marker":                  "var(amber)",
+        "minimap_border":               "var(bg4)",
+        "accent":                       "var(cyan)",
+        "popup_css":                    "html { background-color: #13161F; color: #E8EAF6; } a { color: #00E5FF; }",
+        "phantom_css":                  "html { background-color: #1A1E2E; color: #B0B8D8; } a { color: #00E5FF; }",
+        "gutter":                       "var(bg1)",
+        "gutter_foreground":            "var(fg3)",
+        "gutter_foreground_highlight":  "var(fg1)",
+        "line_diff_width":              "4",
+        "line_diff_added":              "var(green)",
+        "line_diff_modified":           "var(amber)",
+        "line_diff_deleted":            "var(red)",
+        "shadow":                       "#00000066",
+        "shadow_width":                 "8"
+    },
+    "rules": [
+
+        {
+            "name": "Comment",
+            "scope": "comment, punctuation.definition.comment",
+            "foreground": "var(comment)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Comment - Doc / special",
+            "scope": "comment.block.documentation, comment.line.documentation",
+            "foreground": "#647090",
+            "font_style": "italic"
+        },
+
+        {
+            "name": "String",
+            "scope": "string",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "String - Interpolated / Template",
+            "scope": "string.interpolated, string.template, meta.interpolation",
+            "foreground": "var(green_soft)"
+        },
+        {
+            "name": "String - Escape",
+            "scope": "constant.character.escape, string.regexp constant.character.escape",
+            "foreground": "var(teal)",
+            "font_style": ""
+        },
+        {
+            "name": "String - Regex",
+            "scope": "string.regexp",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "String - Regexp quantifier",
+            "scope": "keyword.operator.quantifier.regexp",
+            "foreground": "var(magenta)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Number",
+            "scope": "constant.numeric",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "Boolean",
+            "scope": "constant.language.boolean",
+            "foreground": "var(purple)",
+            "font_style": ""
+        },
+        {
+            "name": "Null / Undefined",
+            "scope": "constant.language.null, constant.language.undefined, constant.language.none",
+            "foreground": "var(purple)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Other constants",
+            "scope": "constant.language",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Constant - User defined",
+            "scope": "constant.other",
+            "foreground": "var(amber)"
+        },
+
+        {
+            "name": "Keyword",
+            "scope": "keyword",
+            "foreground": "var(magenta)",
+            "font_style": ""
+        },
+        {
+            "name": "Keyword - Control flow",
+            "scope": "keyword.control",
+            "foreground": "var(magenta)",
+            "font_style": ""
+        },
+        {
+            "name": "Keyword - Operator",
+            "scope": "keyword.operator",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+        {
+            "name": "Keyword - Operator Word",
+            "scope": "keyword.operator.word, keyword.operator.logical, keyword.operator.comparison",
+            "foreground": "var(pink)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Keyword - Import / Export / From",
+            "scope": "keyword.control.import, keyword.control.export, keyword.control.from, meta.import keyword",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+        {
+            "name": "Keyword - New / Delete / Typeof",
+            "scope": "keyword.operator.new, keyword.operator.delete, keyword.operator.typeof, keyword.operator.instanceof, keyword.operator.in",
+            "foreground": "var(pink)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Storage",
+            "scope": "storage",
+            "foreground": "var(blue)",
+            "font_style": ""
+        },
+        {
+            "name": "Storage - Type",
+            "scope": "storage.type",
+            "foreground": "var(blue)",
+            "font_style": ""
+        },
+        {
+            "name": "Storage - Modifier",
+            "scope": "storage.modifier",
+            "foreground": "var(purple_mid)",
+            "font_style": "italic"
+        },
+
+        {
+            "name": "Class name",
+            "scope": "entity.name.class, entity.name.type.class",
+            "foreground": "var(amber)",
+            "font_style": ""
+        },
+        {
+            "name": "Inherited class",
+            "scope": "entity.other.inherited-class",
+            "foreground": "var(yellow)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Function name",
+            "scope": "entity.name.function",
+            "foreground": "var(blue_bright)",
+            "font_style": ""
+        },
+        {
+            "name": "Function call",
+            "scope": "variable.function, meta.function-call.generic, support.function",
+            "foreground": "var(cyan_soft)"
+        },
+        {
+            "name": "Function - Built-in",
+            "scope": "support.function.builtin",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+        {
+            "name": "Parameter",
+            "scope": "variable.parameter",
+            "foreground": "var(orange)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Tag name",
+            "scope": "entity.name.tag",
+            "foreground": "var(magenta)",
+            "font_style": ""
+        },
+        {
+            "name": "Tag attribute",
+            "scope": "entity.other.attribute-name",
+            "foreground": "var(blue_bright)"
+        },
+        {
+            "name": "Section / Label",
+            "scope": "entity.name.section, entity.name.label",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Variable",
+            "scope": "variable",
+            "foreground": "var(fg0)"
+        },
+        {
+            "name": "Variable - Language",
+            "scope": "variable.language",
+            "foreground": "var(red)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Variable - Special (this/self/super)",
+            "scope": "variable.language.this, variable.language.self, variable.language.super",
+            "foreground": "var(red)",
+            "font_style": ""
+        },
+        {
+            "name": "Variable - Other member/property",
+            "scope": "variable.other.member, variable.other.property, variable.other.object.property",
+            "foreground": "var(fg1)"
+        },
+        {
+            "name": "Variable - Constant CAPS",
+            "scope": "variable.other.constant",
+            "foreground": "var(amber)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Support - Class / Type",
+            "scope": "support.class, support.type",
+            "foreground": "var(amber)"
+        },
+        {
+            "name": "Support - Constant",
+            "scope": "support.constant",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Support - Variable",
+            "scope": "support.variable",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Support - Module / Namespace",
+            "scope": "support.module, entity.name.namespace, entity.name.module",
+            "foreground": "var(yellow)"
+        },
+
+        {
+            "name": "Punctuation - General",
+            "scope": "punctuation",
+            "foreground": "var(fg2)"
+        },
+        {
+            "name": "Punctuation - Brackets",
+            "scope": "punctuation.section.brackets, punctuation.definition.brackets",
+            "foreground": "var(fg1)"
+        },
+        {
+            "name": "Punctuation - Accessor / Dot",
+            "scope": "punctuation.accessor, punctuation.separator.accessor",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Punctuation - Terminator / Semicolon",
+            "scope": "punctuation.terminator",
+            "foreground": "var(fg3)"
+        },
+        {
+            "name": "Punctuation - Interpolation",
+            "scope": "punctuation.section.interpolation, punctuation.definition.template-expression",
+            "foreground": "var(teal)",
+            "font_style": ""
+        },
+        {
+            "name": "Punctuation - Arrow / Lambda",
+            "scope": "storage.type.function.arrow, punctuation.definition.arrow",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+
+        {
+            "name": "CSS - Property",
+            "scope": "support.type.property-name.css, support.type.property-name",
+            "foreground": "var(blue_bright)"
+        },
+        {
+            "name": "CSS - Value",
+            "scope": "meta.property-value.css, support.constant.property-value.css",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "CSS - Unit",
+            "scope": "keyword.other.unit.css",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "CSS - Selector class",
+            "scope": "entity.other.attribute-name.class.css",
+            "foreground": "var(amber)"
+        },
+        {
+            "name": "CSS - Selector ID",
+            "scope": "entity.other.attribute-name.id.css",
+            "foreground": "var(yellow)"
+        },
+        {
+            "name": "CSS - Pseudo-class/element",
+            "scope": "entity.other.attribute-name.pseudo-class.css, entity.other.attribute-name.pseudo-element.css",
+            "foreground": "var(pink)",
+            "font_style": "italic"
+        },
+        {
+            "name": "CSS - Color value",
+            "scope": "constant.other.color.rgb-value.css, constant.other.color",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "CSS - Variable (custom property)",
+            "scope": "variable.other.custom-property.css, support.type.custom-property.css",
+            "foreground": "var(cyan)"
+        },
+
+        {
+            "name": "HTML - DOCTYPE",
+            "scope": "meta.tag.sgml.doctype",
+            "foreground": "var(fg3)",
+            "font_style": "italic"
+        },
+        {
+            "name": "HTML - Tag angle brackets",
+            "scope": "punctuation.definition.tag",
+            "foreground": "var(fg2)"
+        },
+
+        {
+            "name": "JSON - Key",
+            "scope": "meta.mapping.key.json string, meta.mapping.key string",
+            "foreground": "var(cyan_soft)"
+        },
+        {
+            "name": "JSON - Null",
+            "scope": "constant.language.null.json",
+            "foreground": "var(purple)",
+            "font_style": "italic"
+        },
+        {
+            "name": "JSON - Number",
+            "scope": "constant.numeric.json",
+            "foreground": "var(orange)"
+        },
+
+        {
+            "name": "Markdown - Heading",
+            "scope": "markup.heading, entity.name.section.markdown",
+            "foreground": "var(blue_bright)",
+            "font_style": ""
+        },
+        {
+            "name": "Markdown - Bold",
+            "scope": "markup.bold",
+            "foreground": "var(amber)",
+            "font_style": ""
+        },
+        {
+            "name": "Markdown - Italic",
+            "scope": "markup.italic",
+            "foreground": "var(pink)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Markdown - Inline Code",
+            "scope": "markup.raw.inline",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "Markdown - Code Block",
+            "scope": "markup.raw.block, fenced_code.block.language",
+            "foreground": "var(green_soft)"
+        },
+        {
+            "name": "Markdown - Link",
+            "scope": "meta.link.inline.description.markdown, meta.link.reference.description",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Markdown - URL",
+            "scope": "markup.underline.link",
+            "foreground": "var(blue)",
+            "font_style": "underline"
+        },
+        {
+            "name": "Markdown - Blockquote",
+            "scope": "markup.quote",
+            "foreground": "var(comment)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Markdown - List bullet",
+            "scope": "punctuation.definition.list_item.markdown",
+            "foreground": "var(magenta)",
+            "font_style": ""
+        },
+        {
+            "name": "Markdown - HR / separator",
+            "scope": "meta.separator.markdown",
+            "foreground": "var(fg3)"
+        },
+
+        {
+            "name": "Python - Decorator",
+            "scope": "meta.function.decorator, entity.name.function.decorator",
+            "foreground": "var(teal)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Python - Magic method",
+            "scope": "support.function.magic.python, entity.name.function.magic.python",
+            "foreground": "var(purple_mid)",
+            "font_style": ""
+        },
+        {
+            "name": "Python - Self",
+            "scope": "variable.language.special.self.python",
+            "foreground": "var(red)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Python - f-string brace",
+            "scope": "punctuation.section.interpolation.begin.python, punctuation.section.interpolation.end.python",
+            "foreground": "var(teal)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Ruby - Symbol",
+            "scope": "constant.other.symbol.ruby, constant.other.symbol",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "Ruby - Heredoc",
+            "scope": "string.unquoted.heredoc",
+            "foreground": "var(green_soft)"
+        },
+
+        {
+            "name": "Rust - Lifetime",
+            "scope": "entity.name.lifetime.rust, storage.modifier.lifetime.rust",
+            "foreground": "var(orange)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Rust - Macro",
+            "scope": "entity.name.macro.rust, support.macro.rust",
+            "foreground": "var(teal)",
+            "font_style": ""
+        },
+        {
+            "name": "Rust - Attribute",
+            "scope": "meta.attribute.rust, entity.name.attribute.rust",
+            "foreground": "var(amber)",
+            "font_style": "italic"
+        },
+
+        {
+            "name": "Go - Package",
+            "scope": "entity.name.import.go",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "Go - Built-in function",
+            "scope": "support.function.builtin.go",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+
+        {
+            "name": "Shell - Variable",
+            "scope": "variable.other.normal.shell, variable.other.bracket.shell",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Shell - Builtin",
+            "scope": "support.function.builtin.shell",
+            "foreground": "var(blue_bright)",
+            "font_style": ""
+        },
+
+        {
+            "name": "TypeScript - Type annotation",
+            "scope": "meta.type.annotation entity.name.type, meta.return.type entity.name.type",
+            "foreground": "var(amber)"
+        },
+        {
+            "name": "TypeScript - Interface",
+            "scope": "entity.name.type.interface",
+            "foreground": "var(yellow)"
+        },
+        {
+            "name": "TypeScript - Generic",
+            "scope": "meta.type.parameters entity.name.type",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "TypeScript - Enum",
+            "scope": "entity.name.type.enum",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "TypeScript - Decorator",
+            "scope": "meta.decorator entity.name.function",
+            "foreground": "var(teal)",
+            "font_style": "italic"
+        },
+
+        {
+            "name": "Java / C# - Annotation",
+            "scope": "entity.name.type.annotation.java, variable.annotation.java",
+            "foreground": "var(teal)",
+            "font_style": "italic"
+        },
+        {
+            "name": "C / C++ - Preprocessor",
+            "scope": "meta.preprocessor, keyword.control.import.include",
+            "foreground": "var(purple_mid)",
+            "font_style": "italic"
+        },
+        {
+            "name": "C / C++ - Macro",
+            "scope": "entity.name.constant.preprocessor",
+            "foreground": "var(amber)",
+            "font_style": ""
+        },
+
+        {
+            "name": "SQL - Keyword",
+            "scope": "keyword.other.sql, keyword.reserved.sql",
+            "foreground": "var(blue)",
+            "font_style": ""
+        },
+        {
+            "name": "SQL - Function",
+            "scope": "support.function.aggregate.sql",
+            "foreground": "var(cyan)",
+            "font_style": ""
+        },
+
+        {
+            "name": "YAML - Key",
+            "scope": "entity.name.tag.yaml",
+            "foreground": "var(cyan_soft)"
+        },
+        {
+            "name": "YAML - Anchor",
+            "scope": "entity.name.other.anchor.yaml, constant.other.anchor.yaml",
+            "foreground": "var(teal)",
+            "font_style": "italic"
+        },
+
+        {
+            "name": "Invalid / Error",
+            "scope": "invalid, invalid.illegal",
+            "foreground": "var(white)",
+            "background": "var(red)"
+        },
+        {
+            "name": "Deprecated",
+            "scope": "invalid.deprecated",
+            "foreground": "var(white)",
+            "background": "#804000"
+        }
+    ]
+}
