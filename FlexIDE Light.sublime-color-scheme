@@ -1,6 +1,7 @@
 {
     "name": "FlexIDE Light",
     "author": "FlexIDE Theme",
+    "description": "Vibrant dark and light color schemes for Sublime Text 4 with distinct, carefully tuned syntax colors across TypeScript, Python, Rust, Go, CSS, and more",
     "variables": {
         "bg0":          "#F7F8FC",
         "bg1":          "#FFFFFF",
